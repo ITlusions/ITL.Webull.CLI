@@ -1,4 +1,4 @@
-# ITL.Webull.API
+# ITL.Webull.CLI
 
 Production-ready Webull Market Data API client for algorithmic trading and market analysis.
 
@@ -59,8 +59,8 @@ pip install itl-webull
 
 ### From source
 ```bash
-git clone https://github.com/ITlusions/ITL.Webull.API.git
-cd ITL.Webull.API
+git clone https://github.com/ITlusions/ITL.Webull.CLI.git
+cd ITL.Webull.CLI
 pip install -e .
 ```
 
@@ -73,7 +73,7 @@ pip install -e .
 ## Project Structure
 
 ```
-ITL.Webull.API/
+ITL.Webull.CLI/
 ├── src/itl_webull/          # Core package
 │   ├── client.py            # Main API clients
 │   ├── models.py            # Data models
@@ -90,7 +90,7 @@ MIT License — See LICENSE file for details
 ## Support
 
 - [Webull Developer Portal](https://developer.webull.eu/)
-- [Issues](https://github.com/ITlusions/ITL.Webull.API/issues)
+- [Issues](https://github.com/ITlusions/ITL.Webull.CLI/issues)
 - [Documentation](docs/SETUP_GUIDE.md)
 
 ---

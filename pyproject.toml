@@ -50,10 +50,10 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ITlusions/ITL.Webull.API"
-Documentation = "https://github.com/ITlusions/ITL.Webull.API/tree/main/docs"
-Repository = "https://github.com/ITlusions/ITL.Webull.API"
-Issues = "https://github.com/ITlusions/ITL.Webull.API/issues"
+Homepage = "https://github.com/ITlusions/ITL.Webull.CLI"
+Documentation = "https://github.com/ITlusions/ITL.Webull.CLI/tree/main/docs"
+Repository = "https://github.com/ITlusions/ITL.Webull.CLI"
+Issues = "https://github.com/ITlusions/ITL.Webull.CLI/issues"
 
 [project.scripts]
 webull = "itl_webull.cli:main"
