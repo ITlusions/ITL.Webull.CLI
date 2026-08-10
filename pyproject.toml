@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "itl-webull"
+version = "0.1.0"
+description = "Webull Market Data API client for algorithmic trading"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "ITL Platform Team", email = "dev@itlusions.com"},
+]
+keywords = ["webull", "trading", "market-data", "api", "fintech"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+dependencies = [
+    "webull-openapi-python-sdk>=1.0.0",
+    "pydantic>=2.0.0",
+    "paho-mqtt>=1.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.18.0",
+    "pytest-mock>=3.6.0",
+    "mypy>=0.900",
+    "ruff>=0.1.0",
+]
+analysis = [
+    "numpy>=1.21.0",
+    "pandas>=1.3.0",
+]
+all = [
+    "itl-webull[dev,analysis]",
+]
+
+[project.urls]
+Homepage = "https://github.com/ITlusions/ITL.Webull.API"
+Documentation = "https://github.com/ITlusions/ITL.Webull.API/tree/main/docs"
+Repository = "https://github.com/ITlusions/ITL.Webull.API"
+Issues = "https://github.com/ITlusions/ITL.Webull.API/issues"
+
+[project.scripts]
+webull = "itl_webull.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/itl_webull"]
+
+[tool.hatch.version]
+path = "src/itl_webull/__init__.py"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.mypy]
+python_version = "3.8"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "TCH", "ANN", "RUF"]
+ignore = ["ANN101", "ANN102", "ANN401"]
